@@ -46,8 +46,15 @@ Tool: **0gm-memory 0.1.1** (installed from PyPI into a local venv;
    decision, the no-private-sessions policy, and the key-in-vault
    policy. Usage: prompt 11,037 tokens, total 11,480.
 
-Honest notes: the coding agent here is Lentera (a small Python CLI),
-not Claude Code/Codex/OpenCode/Hermes, so the save used 0gm-memory's
-supported plain-JSONL transcript format instead of `--claude`/`--codex`.
+The 0gm-memory MCP server is also registered for **Codex**
+(`codex mcp add 0gm-memory -- python3 zgm.py serve`, isolated
+`CODEX_HOME`; `codex mcp list` shows it enabled, and the server answers
+MCP initialize + tools/list with ask_memory/save_session/memory_status),
+so Codex can ask this same wallet memory. That is the agent picked in
+the form.
+
+Honest notes: the saved transcript is Lentera's (a small Python CLI),
+so the save used 0gm-memory's supported plain-JSONL transcript format
+instead of `--claude`/`--codex` session backfill.
 The API key stays in a secure vault and reaches the router through a
 surrogate wrapper; it is never written to a file, env file, or this repo.
